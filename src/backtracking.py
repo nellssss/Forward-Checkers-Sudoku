@@ -1,7 +1,7 @@
 # Baseline solver: plain backtracking.
 # Adapted from https://medium.com/@hadiyahqureshi/beginner-friendly-python-project-creating-your-own-sudoku-solver-6b5c700db43a
 import time
-from src.board import is_valid_solution
+#from src.board import is_valid_solution
 
 class LimitReached(Exception):
     pass
@@ -19,7 +19,7 @@ def is_valid(grid, row_index, column_index, number):
     square_row = (row_index // 3) * 3   #searchs the cols and row in the square
     for n in range(0,3):
         for m in range(0,3):
-            if grid[square_row+n][square_col+m] == number:  ##Checks if the number right for the squ
+            if grid[square_row+n][square_col+m] == number:  #Checks if the number right for the squ
                 return False
     return True
 
@@ -41,7 +41,7 @@ def solve(grid, counter):
 
 
 def solve(grid, max_nodes=1_000_000, max_seconds=60):
-    work = [row[:] for row in grid]   # copy, so the caller's grid is untouched
+    work = [row[:] for row in grid]   #keeps original grid unchanged
     stats = {"nodes": 0, "time_s": 0.0, "solved": False}
     start = time.perf_counter()
 
@@ -70,24 +70,3 @@ def solve(grid, max_nodes=1_000_000, max_seconds=60):
     stats["time_s"] = time.perf_counter() - start
     return (work if stats["solved"] else None), stats
 
-""" 
-#Run backtracking 
-if __name__ == "__main__":
-    from src.board import show
-
-    test = [
-        [0,0,8,0,0,0,0,1,6],
-        [5,0,0,0,9,2,0,0,8],
-        [0,0,0,1,0,0,0,0,0],
-        [9,0,0,3,0,0,8,2,0],
-        [0,2,0,0,0,0,0,7,0],
-        [0,8,4,0,0,6,0,0,5],
-        [0,0,0,0,0,3,0,0,0],
-        [4,0,0,9,6,0,0,0,2],
-        [1,6,0,0,0,0,7,0,0],
-    ]
-    solution, stats = solve(test)
-    print(stats)
-    if solution:
-        show(solution)
-        print(is_valid_solution(solution))"""

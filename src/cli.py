@@ -7,7 +7,7 @@ from src.loader import load_puzzles
 from src.backtracking import solve as baseline_solve
 
 
-#Load Member 2's solver only when it is asked for
+#Load csp.solver only when it is asked for
 def get_csp_solve():
     try:
         from src.csp_solver import solve

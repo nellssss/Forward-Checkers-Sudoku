@@ -1,4 +1,5 @@
-#Test fully developed by ClaudeAI
+#Test developed by ClaudeAI
+
 import pytest
 
 from src.board import parse, peers, is_consistent, is_valid_solution
